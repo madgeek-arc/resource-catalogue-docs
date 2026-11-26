@@ -1,0 +1,65 @@
+{
+  "id": "10.1234/deployable",
+  "name": "Sample Deployable Application",
+  "urls": [
+    "https://example.com/deployable",
+    "https://mirror.example.com/deployable"
+  ],
+  "alternativePIDs": [
+    {
+      "pid": "10.1234/deployable_alternative_pid",
+      "pidSchema": "DOI"
+    }
+  ],
+  "nodePID": "node-sandbox",
+  "description": "A sample deployable application description.",
+  "publishingDate": "2026-01-01",
+  "type": "DeployableApplication",
+  "resourceOwner": "10.1234/organisation",
+  "acronym": "SDA",
+  "tagline": "Sample tagline",
+  "logo": "https://example.com/logo.png",
+  "scientificDomains": [
+    {
+      "scientificDomain": "scientific_domain-agricultural_sciences",
+      "scientificSubdomain": "scientific_subdomain-agricultural_sciences-agricultural_biotechnology"
+    }
+  ],
+  "tags": [
+    "tag1",
+    "tag2"
+  ],
+  "creators": [
+    {
+      "firstName": "John",
+      "lastName": "Doe",
+      "email": "john.doe@example.com",
+      "role": "credit-conceptualization",
+      "PIDs": [
+        {
+          "creatorPID": "0000-0001-2345-6789",
+          "creatorPIDScheme": "ORCID"
+        }
+      ],
+      "affiliations": [
+        {
+          "affiliationName": "Sample Organisation",
+          "affiliationIdentifier": {
+            "creatorID": "https://ror.org/example123",
+            "creatorType": "ROR"
+          }
+        }
+      ]
+    }
+  ],
+  "publicContacts": [
+    "support@example.com",
+    "info@example.com"
+  ],
+  "version": "v1",
+  "lastUpdate": "2026-01-01",
+  "license": {
+    "licenseName": "spdx_license-creative_commons",
+    "licenseURL": "https://creativecommons.org/licenses/by/4.0/"
+  }
+}

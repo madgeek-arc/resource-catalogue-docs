@@ -1,0 +1,67 @@
+{
+  "id": "10.1234/adapter",
+  "name": "Sample Adapter",
+  "urls": [
+    "https://example.com/adapter",
+    "https://mirror.example.com/adapter"
+  ],
+  "alternativePIDs": [
+    {
+      "pid": "10.1234/alternative_adapter_pid",
+      "pidSchema": "DOI"
+    }
+  ],
+  "nodePID": "node-sandbox",
+  "description": "This is a sample adapter description.",
+  "publishingDate": "2026-01-01",
+  "type": "Adapter",
+  "resourceOwner": "10.1234/organisation",
+  "linkedResource": {
+    "resource_type": "service",
+    "linkedResourceId": "10.1234/service"
+  },
+  "tagline": "Sample tagline",
+  "logo": "https://example.com/logo.png",
+  "documentation": "https://example.com/documentation",
+  "repository": "https://example.com/repository",
+  "package": "https://example.com/package1",
+  "programmingLanguage": "adapter_programming_language-python",
+  "license": {
+    "licenseName": "spdx_license-creative_commons",
+    "licenseURL": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "version": "1.0.0",
+  "changeLog": "Initial release.",
+  "lastUpdate": "2026-01-01",
+  "creators": [
+    {
+      "firstName": "John",
+      "lastName": "Doe",
+      "email": "john.doe@example.com",
+      "role": "credit-conceptualization",
+      "PIDs": [
+        {
+          "creatorPID": "0000-0001-2345-6789",
+          "creatorPIDScheme": "ORCID"
+        }
+      ],
+      "affiliations": [
+        {
+          "affiliationName": "Sample Organisation",
+          "affiliationIdentifier": {
+            "creatorID": "https://ror.org/example123",
+            "creatorType": "ROR"
+          }
+        }
+      ]
+    }
+  ],
+  "publicContacts": [
+    "support@example.com",
+    "info@example.com"
+  ],
+  "sqa": {
+    "sqaURL": "https://eosc-synergy/assessment-results",
+    "sqaBadge": "sqa_badge-bronze"
+  }
+}

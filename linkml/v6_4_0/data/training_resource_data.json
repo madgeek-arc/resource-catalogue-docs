@@ -1,0 +1,89 @@
+{
+  "id": "10.1234/training",
+  "name": "Introduction to Data Science",
+  "urls": [
+    "https://example.com/training-resource",
+    "https://mirror.example.com/training-resource"
+  ],
+  "alternativePIDs": [
+    {
+      "pid": "10.1234/training_alternative_pid",
+      "pidSchema": "DOI"
+    }
+  ],
+  "nodePID": "node-sandbox",
+  "description": "An introductory course on data science concepts.",
+  "publishingDate": "2026-01-01",
+  "type": "Course",
+  "resourceOwner": "10.1234/organisation",
+  "eoscRelatedServices": [
+    "10.1234/service1",
+    "10.1234/service2"
+  ],
+  "keywords": [
+    "Data Science",
+    "Machine Learning"
+  ],
+  "license": {
+    "licenseName": "spdx_license-creative_commons",
+    "licenseURL": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "accessRights": "tr_access_right-open_access",
+  "versionDate": "2026-01-01",
+  "targetGroups": [
+    "target_user-businesses",
+    "target_user-funders"
+  ],
+  "learningResourceTypes": [
+    "tr_dcmi_type-activity_plan"
+  ],
+  "learningOutcomes": [
+    "Understand basics of data science",
+    "Apply machine learning models"
+  ],
+  "expertiseLevel": "tr_expertise_level-advanced",
+  "contentResourceTypes": [
+    "tr_content_resource_type-animation"
+  ],
+  "qualifications": [
+    "tr_qualification-badge"
+  ],
+  "duration": "2 years",
+  "languages": [
+    "aa",
+    "en"
+  ],
+  "scientificDomains": [
+    {
+      "scientificDomain": "scientific_domain-agricultural_sciences",
+      "scientificSubdomain": "scientific_subdomain-agricultural_sciences-agricultural_biotechnology"
+    }
+  ],
+  "creators": [
+    {
+      "firstName": "John",
+      "lastName": "Doe",
+      "email": "john.doe@example.com",
+      "role": "credit-conceptualization",
+      "PIDs": [
+        {
+          "creatorPID": "0000-0001-2345-6789",
+          "creatorPIDScheme": "ORCID"
+        }
+      ],
+      "affiliations": [
+        {
+          "affiliationName": "Data Science Institute",
+          "affiliationIdentifier": {
+            "creatorID": "https://ror.org/example123",
+            "creatorType": "ROR"
+          }
+        }
+      ]
+    }
+  ],
+  "publicContacts": [
+    "support@example.com",
+    "info@example.com"
+  ]
+}

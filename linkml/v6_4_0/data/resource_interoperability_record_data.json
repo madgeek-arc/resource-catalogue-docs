@@ -1,0 +1,9 @@
+{
+  "id": "rir/resource_interoperability_record",
+  "resourceId": "10.1234/service",
+  "nodePID": "node-sandbox",
+  "interoperabilityRecordIds": [
+    "10.1234/guideline1",
+    "10.1234/guideline2"
+  ]
+}

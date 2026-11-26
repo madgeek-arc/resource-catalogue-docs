@@ -1,0 +1,26 @@
+id: https://github.com/madgeek-arc/resource-catalogue-docs/linkml/v6_4_0/vocabulary
+name: VocabularySchema
+description: Schema representing the Vocabulary object (resource-catalogue v6).
+prefixes:
+  linkml: https://w3id.org/linkml/
+  rc: https://github.com/madgeek-arc/resource-catalogue-docs/linkml/v6_4_0/vocabulary/
+default_prefix: rc
+imports:
+- linkml:types
+classes:
+  Vocabulary:
+    description: Vocabulary object.
+    attributes:
+      description:
+        range: string
+      extras:
+        range: Any
+      id:
+        range: string
+      name:
+        range: string
+      parentId:
+        range: string
+      type:
+        range: string
+    tree_root: true

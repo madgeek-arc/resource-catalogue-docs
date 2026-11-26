@@ -1930,7 +1930,7 @@ ensuring consistency and reliability across the system.
 | `logo`                | `URL`                   | No       | Link to the logo/visual identity of the adapter.                                                           |
 | `documentation`       | `URL`                   | Yes      | Documentation webpage (e.g., read-the-docs page).                                                          |
 | `repository`          | `URL`                   | Yes      | Code repository webpage (e.g., a GitHub repository).                                                       |
-| `package`             | `List<URL>`             | Yes      | Links to the latest package release page(s) (e.g., PyPI project, Docker image, GitHub releases page).      |
+| `package`             | `URL`                   | Yes      | Links to the latest package release page(s) (e.g., PyPI project, Docker image, GitHub releases page).      |
 | `programmingLanguage` | `String`                | Yes      | Programming language.                                                                                      |
 | `license`             | `License`               | No       | A license document that applies to this resource.                                                          |
 | `version`             | `String`                | Yes      | Software version.                                                                                          |
@@ -1954,7 +1954,7 @@ ensuring consistency and reliability across the system.
 | Field           | Type     | Required | Description                                                               |
 |-----------------|----------|----------|---------------------------------------------------------------------------|
 | `resource_type` | `String` | Yes      | Type of the linked resource (e.g., `service`, `interoperability_record`). |
-| `id`            | `String` | Yes      | ID of the linked resource.                                                |
+| `linkedResourceId` | `String` | Yes   | ID of the linked resource.                                                |
 
 ##### License
 
@@ -1986,7 +1986,7 @@ ensuring consistency and reliability across the system.
 | Field                   | Type                          | Required | Description                                                        |
 |-------------------------|-------------------------------|----------|--------------------------------------------------------------------|
 | `affiliationName`       | `String`                      | Yes      | The organizational or institutional affiliation of the creator.    |
-| `affiliationIdentifier` | `List<AffiliationIdentifier>` | No       | Uniquely identifies the organizational affiliation of the creator. |
+| `affiliationIdentifier` | `AffiliationIdentifier`       | No       | Uniquely identifies the organizational affiliation of the creator. |
 
 ##### AffiliationIdentifier
 
@@ -2025,16 +2025,13 @@ ensuring consistency and reliability across the system.
   "resourceOwner": "10.1234/organisation",
   "linkedResource": {
     "resource_type": "service",
-    "id": "10.1234/service"
+    "linkedResourceId": "10.1234/service"
   },
   "tagline": "Sample tagline",
   "logo": "https://example.com/logo.png",
   "documentation": "https://example.com/documentation",
   "repository": "https://example.com/repository",
-  "package": [
-    "https://example.com/package1",
-    "https://example.com/package2"
-  ],
+  "package": "https://example.com/package1",
   "programmingLanguage": "adapter_programming_language-python",
   "license": {
     "licenseName": "spdx_license-creative_commons",
@@ -2058,12 +2055,10 @@ ensuring consistency and reliability across the system.
       "affiliations": [
         {
           "affiliationName": "Sample Organisation",
-          "affiliationIdentifier": [
-            {
-              "creatorID": "https://ror.org/example123",
-              "creatorType": "ROR"
-            }
-          ]
+          "affiliationIdentifier": {
+            "creatorID": "https://ror.org/example123",
+            "creatorType": "ROR"
+          }
         }
       ]
     }
@@ -2155,7 +2150,7 @@ ensuring consistency and reliability across the system.
 | Field                   | Type                          | Required | Description                                                             |
 |-------------------------|-------------------------------|----------|-------------------------------------------------------------------------|
 | `affiliationName`       | `String`                      | Yes      | The organizational or institutional affiliation of the main contact.    |
-| `affiliationIdentifier` | `List<AffiliationIdentifier>` | No       | Uniquely identifies the organizational affiliation of the main contact. |
+| `affiliationIdentifier` | `AffiliationIdentifier`       | No       | Uniquely identifies the organizational affiliation of the main contact. |
 
 ##### AffiliationIdentifier
 
@@ -2229,12 +2224,10 @@ ensuring consistency and reliability across the system.
     "affiliations": [
       {
         "affiliationName": "Sample Organisation",
-        "affiliationIdentifier": [
-          {
-            "mainContactID": "https://ror.org/example123",
-            "mainContactType": "ROR"
-          }
-        ]
+        "affiliationIdentifier": {
+          "mainContactID": "https://ror.org/example123",
+          "mainContactType": "ROR"
+        }
       }
     ]
   },
@@ -2333,7 +2326,7 @@ The Configuration Template has no dedicated JSON schema: it is stored as a free-
 | `versionControl`            | `Boolean`                        | No       | Indicates if version control is used.                                                                                                 |
 | `persistentIdentitySystems` | `List<PersistentIdentitySystem>` | No       | List of persistent identity systems associated with the datasource.                                                                   |
 | `datasourceClassification`  | `String`                         | Yes      | The specific type of the data source based on the vocabulary defined for this property.                                               |
-| `researchProductTypes`      | `String`                         | Yes      | The types of OpenAIRE products managed by the data source, based on the vocabulary for this property.                                 |
+| `researchProductTypes`      | `List<String>`                   | Yes      | The types of OpenAIRE products managed by the data source, based on the vocabulary for this property.                                 |
 | `thematic`                  | `Boolean`                        | Yes      | Boolean value specifying if the data source is dedicated to a given discipline or is instead discipline agnostic.                     |
 | `metadataLicense`           | `MetadataLicense`                | No       | Metadata License.                                                                                                                     |
 
@@ -2383,7 +2376,7 @@ The Configuration Template has no dedicated JSON schema: it is stored as a free-
 | Field                   | Type                          | Required | Description                                                             |
 |-------------------------|-------------------------------|----------|-------------------------------------------------------------------------|
 | `affiliationName`       | `String`                      | Yes      | The organizational or institutional affiliation of the main contact.    |
-| `affiliationIdentifier` | `List<AffiliationIdentifier>` | No       | Uniquely identifies the organizational affiliation of the main contact. |
+| `affiliationIdentifier` | `AffiliationIdentifier`       | No       | Uniquely identifies the organizational affiliation of the main contact. |
 
 ##### AffiliationIdentifier
 
@@ -2446,7 +2439,7 @@ The Configuration Template has no dedicated JSON schema: it is stored as a free-
       "subcategory": "subcategory-access_physical_and_eInfrastructures-compute-container_management"
     }
   ],
-  "accessType": "access_type-mail_in",
+  "accessTypes": "access_type-mail_in",
   "tags": [
     "open data",
     "research",
@@ -2472,12 +2465,10 @@ The Configuration Template has no dedicated JSON schema: it is stored as a free-
     "affiliations": [
       {
         "affiliationName": "European Research Institute",
-        "affiliationIdentifier": [
-          {
-            "mainContactID": "https://ror.org/example123",
-            "mainContactType": "ROR"
-          }
-        ]
+        "affiliationIdentifier": {
+          "mainContactID": "https://ror.org/example123",
+          "mainContactType": "ROR"
+        }
       }
     ]
   },
@@ -2495,7 +2486,9 @@ The Configuration Template has no dedicated JSON schema: it is stored as a free-
     }
   ],
   "datasourceClassification": "ds_classification-repository",
-  "researchProductTypes": "ds_research_entity_type-research_data",
+  "researchProductTypes": [
+    "ds_research_entity_type-research_data"
+  ],
   "thematic": false,
   "metadataLicense": {
     "metadataLicenseName": "Creative Commons CC0 1.0",
@@ -2567,7 +2560,7 @@ The Configuration Template has no dedicated JSON schema: it is stored as a free-
 | Field                   | Type                          | Required | Description                                                        |
 |-------------------------|-------------------------------|----------|--------------------------------------------------------------------|
 | `affiliationName`       | `String`                      | Yes      | The organizational or institutional affiliation of the creator.    |
-| `affiliationIdentifier` | `List<AffiliationIdentifier>` | No       | Uniquely identifies the organizational affiliation of the creator. |
+| `affiliationIdentifier` | `AffiliationIdentifier`       | No       | Uniquely identifies the organizational affiliation of the creator. |
 
 ##### AffiliationIdentifier
 
@@ -2632,12 +2625,10 @@ The Configuration Template has no dedicated JSON schema: it is stored as a free-
       "affiliations": [
         {
           "affiliationName": "Sample Organisation",
-          "affiliationIdentifier": [
-            {
-              "creatorID": "https://ror.org/example123",
-              "creatorType": "ROR"
-            }
-          ]
+          "affiliationIdentifier": {
+            "creatorID": "https://ror.org/example123",
+            "creatorType": "ROR"
+          }
         }
       ]
     }
@@ -2727,7 +2718,7 @@ The Configuration Template has no dedicated JSON schema: it is stored as a free-
 | Field                   | Type                          | Required | Description                                                        |
 |-------------------------|-------------------------------|----------|--------------------------------------------------------------------|
 | `affiliationName`       | `String`                      | Yes      | The organizational or institutional affiliation of the creator.    |
-| `affiliationIdentifier` | `List<AffiliationIdentifier>` | No       | Uniquely identifies the organizational affiliation of the creator. |
+| `affiliationIdentifier` | `AffiliationIdentifier`       | No       | Uniquely identifies the organizational affiliation of the creator. |
 
 ##### AffiliationIdentifier
 
@@ -2786,12 +2777,10 @@ The Configuration Template has no dedicated JSON schema: it is stored as a free-
       "affiliations": [
         {
           "affiliationName": "Research Institute",
-          "affiliationIdentifier": [
-            {
-              "creatorID": "https://ror.org/example123",
-              "creatorType": "ROR"
-            }
-          ]
+          "affiliationIdentifier": {
+            "creatorID": "https://ror.org/example123",
+            "creatorType": "ROR"
+          }
         }
       ]
     }
@@ -2863,7 +2852,7 @@ The Configuration Template has no dedicated JSON schema: it is stored as a free-
 | Field                   | Type                          | Required | Description                                                             |
 |-------------------------|-------------------------------|----------|-------------------------------------------------------------------------|
 | `affiliationName`       | `String`                      | Yes      | The organizational or institutional affiliation of the main contact.    |
-| `affiliationIdentifier` | `List<AffiliationIdentifier>` | No       | Uniquely identifies the organizational affiliation of the main contact. |
+| `affiliationIdentifier` | `AffiliationIdentifier`       | No       | Uniquely identifies the organizational affiliation of the main contact. |
 
 ##### AffiliationIdentifier
 
@@ -2876,10 +2865,10 @@ The Configuration Template has no dedicated JSON schema: it is stored as a free-
 
 | Field     | Type     | Required | Description                                             |
 |-----------|----------|----------|---------------------------------------------------------|
-| `id`      | `String` | No       | Unique identifier for the organisation's administrator. |
-| `name`    | `String` | Yes      | First name of the organisation's administrator.         |
-| `surname` | `String` | Yes      | Last name of the organisation's administrator.          |
-| `email`   | `String` | Yes      | Email of the organisation's administrator.              |
+| `userId`      | `String` | No       | Unique identifier for the organisation's administrator. |
+| `userName`    | `String` | Yes      | First name of the organisation's administrator.         |
+| `userSurname` | `String` | Yes      | Last name of the organisation's administrator.          |
+| `userEmail`   | `String` | Yes      | Email of the organisation's administrator.              |
 
 #### Example
 
@@ -2922,12 +2911,10 @@ The Configuration Template has no dedicated JSON schema: it is stored as a free-
     "affiliations": [
       {
         "affiliationName": "Sample Organisation",
-        "affiliationIdentifier": [
-          {
-            "mainContactID": "https://ror.org/example123",
-            "mainContactType": "ROR"
-          }
-        ]
+        "affiliationIdentifier": {
+          "mainContactID": "https://ror.org/example123",
+          "mainContactType": "ROR"
+        }
       }
     ]
   },
@@ -2937,10 +2924,10 @@ The Configuration Template has no dedicated JSON schema: it is stored as a free-
   ],
   "users": [
     {
-      "id": "user_001",
-      "name": "User Name",
-      "surname": "Surname",
-      "email": "user@example.com"
+      "userId": "user_001",
+      "userName": "User Name",
+      "userSurname": "Surname",
+      "userEmail": "user@example.com"
     }
   ]
 }
@@ -3045,7 +3032,7 @@ The Configuration Template has no dedicated JSON schema: it is stored as a free-
 | Field                   | Type                          | Required | Description                                                             |
 |-------------------------|-------------------------------|----------|-------------------------------------------------------------------------|
 | `affiliationName`       | `String`                      | Yes      | The organizational or institutional affiliation of the main contact.    |
-| `affiliationIdentifier` | `List<AffiliationIdentifier>` | No       | Uniquely identifies the organizational affiliation of the main contact. |
+| `affiliationIdentifier` | `AffiliationIdentifier`       | No       | Uniquely identifies the organizational affiliation of the main contact. |
 
 ##### AffiliationIdentifier
 
@@ -3119,12 +3106,10 @@ The Configuration Template has no dedicated JSON schema: it is stored as a free-
     "affiliations": [
       {
         "affiliationName": "Sample Organisation",
-        "affiliationIdentifier": [
-          {
-            "mainContactID": "https://ror.org/example123",
-            "mainContactType": "ROR"
-          }
-        ]
+        "affiliationIdentifier": {
+          "mainContactID": "https://ror.org/example123",
+          "mainContactType": "ROR"
+        }
       }
     ]
   },
@@ -3154,11 +3139,11 @@ The Configuration Template has no dedicated JSON schema: it is stored as a free-
 | `accessRights`          | `String`                  | Yes      | The access status of a resource (open, restricted, paid).                                                                    |
 | `versionDate`           | `Date`                    | Yes      | The version date for the most recently published or broadcast resource.                                                      |
 | `targetGroups`          | `List<String>`            | Yes      | The principal users(s) for which the learning resource was designed.                                                         |
-| `learningResourceTypes` | `String`                  | No       | The predominant type or kind that characterizes the learning resource.                                                       |
+| `learningResourceTypes` | `List<String>`            | No       | The predominant type or kind that characterizes the learning resource.                                                       |
 | `learningOutcomes`      | `List<String>`            | Yes      | The descriptions of what knowledge, skills or abilities students should acquire on completion of the resource.               |
 | `expertiseLevel`        | `String`                  | Yes      | Target skill level in the topic being taught.                                                                                |
-| `contentResourceTypes`  | `String`                  | No       | The predominant content type of the learning resource (video, game, diagram, slides, etc.).                                  |
-| `qualifications`        | `String`                  | No       | Identification of certification, accreditation or badge obtained with course or learning resource.                           |
+| `contentResourceTypes`  | `List<String>`            | No       | The predominant content type of the learning resource (video, game, diagram, slides, etc.).                                  |
+| `qualifications`        | `List<String>`            | No       | Identification of certification, accreditation or badge obtained with course or learning resource.                           |
 | `duration`              | `String`                  | No       | Approximate or typical time it takes to work with or through the learning resource for the typical intended target audience. |
 | `languages`             | `String`                  | Yes      | The languages in which the resource was originally published or made available.                                              |
 | `scientificDomains`     | `List<ScientificDomains>` | No       |                                                                                                                              |
@@ -3211,7 +3196,7 @@ The Configuration Template has no dedicated JSON schema: it is stored as a free-
 | Field                   | Type                          | Required | Description                                                        |
 |-------------------------|-------------------------------|----------|--------------------------------------------------------------------|
 | `affiliationName`       | `String`                      | Yes      | The organizational or institutional affiliation of the creator.    |
-| `affiliationIdentifier` | `List<AffiliationIdentifier>` | No       | Uniquely identifies the organizational affiliation of the creator. |
+| `affiliationIdentifier` | `AffiliationIdentifier`       | No       | Uniquely identifies the organizational affiliation of the creator. |
 
 ##### AffiliationIdentifier
 
@@ -3259,14 +3244,20 @@ The Configuration Template has no dedicated JSON schema: it is stored as a free-
     "target_user-businesses",
     "target_user-funders"
   ],
-  "learningResourceTypes": "tr_dcmi_type-activity_plan",
+  "learningResourceTypes": [
+    "tr_dcmi_type-activity_plan"
+  ],
   "learningOutcomes": [
     "Understand basics of data science",
     "Apply machine learning models"
   ],
   "expertiseLevel": "tr_expertise_level-advanced",
-  "contentResourceTypes": "tr_content_resource_type-animation",
-  "qualifications": "tr_qualification-badge",
+  "contentResourceTypes": [
+    "tr_content_resource_type-animation"
+  ],
+  "qualifications": [
+    "tr_qualification-badge"
+  ],
   "duration": "2 years",
   "languages": [
     "aa",
@@ -3293,12 +3284,10 @@ The Configuration Template has no dedicated JSON schema: it is stored as a free-
       "affiliations": [
         {
           "affiliationName": "Data Science Institute",
-          "affiliationIdentifier": [
-            {
-              "creatorID": "https://ror.org/example123",
-              "creatorType": "ROR"
-            }
-          ]
+          "affiliationIdentifier": {
+            "creatorID": "https://ror.org/example123",
+            "creatorType": "ROR"
+          }
         }
       ]
     }
@@ -3378,9 +3367,9 @@ This project provides [LinkML](https://linkml.io/) schemas for validating your d
 Simply provide your data and use LinkML's built-in tools or Python libraries to run the validation process. Errors or
 mismatches will be reported to help you identify and fix issues.
 
-- [View All Available Schemas](https://github.com/madgeek-arc/resource-catalogue-docs/tree/master/linkml/schemas) to
+- [View All Available Schemas](https://github.com/madgeek-arc/resource-catalogue-docs/tree/master/linkml/v6_4_0/schemas/core) to
   explore the structures and constraints defined for validation.
-- [Example Data Files](https://github.com/madgeek-arc/resource-catalogue-docs/tree/master/linkml/data) are provided to
+- [Example Data Files](https://github.com/madgeek-arc/resource-catalogue-docs/tree/master/linkml/v6_4_0/data) are provided to
   help you get started quickly and understand the expected format.
 
 ### Quick Guide (Linux based systems):
@@ -3389,7 +3378,7 @@ To validate your data against the provided LinkML schemas:
 
 1. Install LinkML
    `pip install linkml`
-2. Download [schemas](https://github.com/madgeek-arc/resource-catalogue-docs/tree/master/linkml/schemas) folder
+2. Download [schemas](https://github.com/madgeek-arc/resource-catalogue-docs/tree/master/linkml/v6_4_0/schemas/core) folder
 3. Create a folder for your data
    `mkdir path/to/data`
 4. Run the validation command

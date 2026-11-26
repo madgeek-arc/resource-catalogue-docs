@@ -1,0 +1,60 @@
+{
+  "id": "10.1234/guideline",
+  "name": "Sample Interoperability Record",
+  "urls": [
+    "https://example.com/guideline",
+    "https://mirror.example.com/guideline"
+  ],
+  "alternativePIDs": [
+    {
+      "pid": "10.1234/guideline_alternative_pid",
+      "pidSchema": "DOI"
+    }
+  ],
+  "nodePID": "node-sandbox",
+  "description": "A sample interoperability record description.",
+  "publishingDate": "2026-01-01",
+  "type": "InteroperabilityGuidelines",
+  "resourceOwner": "10.1234/organisation",
+  "resourceTypeInfo": {
+    "resourceType": "API",
+    "resourceTypeGeneral": "Software"
+  },
+  "relatedStandards": [
+    {
+      "relatedStandardURI": "https://example.com/standard",
+      "relatedStandardIdentifier": "standard_001"
+    }
+  ],
+  "license": {
+    "licenseName": "spdx_license-creative_commons",
+    "licenseURL": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "creators": [
+    {
+      "firstName": "John",
+      "lastName": "Doe",
+      "email": "john.doe@example.com",
+      "role": "credit-conceptualization",
+      "PIDs": [
+        {
+          "creatorPID": "0000-0001-2345-6789",
+          "creatorPIDScheme": "ORCID"
+        }
+      ],
+      "affiliations": [
+        {
+          "affiliationName": "Research Institute",
+          "affiliationIdentifier": {
+            "creatorID": "https://ror.org/example123",
+            "creatorType": "ROR"
+          }
+        }
+      ]
+    }
+  ],
+  "publicContacts": [
+    "support@example.com",
+    "info@example.com"
+  ]
+}

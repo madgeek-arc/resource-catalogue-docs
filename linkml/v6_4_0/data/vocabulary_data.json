@@ -1,0 +1,8 @@
+{
+  "id": "access_mode-free",
+  "name": "Free",
+  "description": "Users can freely access the Resource provided, registration may be needed.",
+  "parentId": null,
+  "type": "Access mode",
+  "extras": {}
+}

@@ -1,0 +1,58 @@
+{
+  "id": "10.1234/organisation",
+  "name": "Sample Organisation",
+  "abbreviation": "ORG",
+  "alternativePIDs": [
+    {
+      "pid": "10.1234/organisation_alternative_pid",
+      "pidSchema": "ROR"
+    }
+  ],
+  "nodePID": "node-sandbox",
+  "website": "https://example.com",
+  "country": "IT",
+  "legalEntity": true,
+  "legalStatus": "provider_legal_status-association",
+  "hostingLegalEntity": null,
+  "description": "This is a sample organisation description.",
+  "logo": "https://example.com/logo.png",
+  "multimedia": [
+    {
+      "multimediaURL": "https://example.com/media",
+      "multimediaName": "Sample Multimedia"
+    }
+  ],
+  "mainContact": {
+    "firstName": "John",
+    "lastName": "Doe",
+    "email": "john.doe@example.com",
+    "role": "credit-conceptualization",
+    "PIDs": [
+      {
+        "mainContactPID": "0000-0001-2345-6789",
+        "mainContactPIDScheme": "ORCID"
+      }
+    ],
+    "affiliations": [
+      {
+        "affiliationName": "Sample Organisation",
+        "affiliationIdentifier": {
+          "mainContactID": "https://ror.org/example123",
+          "mainContactType": "ROR"
+        }
+      }
+    ]
+  },
+  "publicContacts": [
+    "info@example.com",
+    "contact@example.com"
+  ],
+  "users": [
+    {
+      "userId": "user_001",
+      "userName": "User Name",
+      "userSurname": "Surname",
+      "userEmail": "user@example.com"
+    }
+  ]
+}

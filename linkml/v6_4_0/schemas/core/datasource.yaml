@@ -1,0 +1,306 @@
+id: https://github.com/madgeek-arc/resource-catalogue-docs/linkml/v6_4_0/datasource
+name: DatasourceSchema
+description: Schema representing the Datasource object (resource-catalogue v6).
+prefixes:
+  linkml: https://w3id.org/linkml/
+  rc: https://github.com/madgeek-arc/resource-catalogue-docs/linkml/v6_4_0/datasource/
+default_prefix: rc
+imports:
+- linkml:types
+classes:
+  DatasourceAlternativePIDs:
+    description: DatasourceAlternativePIDs object.
+    attributes:
+      pid:
+        range: string
+      pidSchema:
+        range: string
+  DatasourceScientificDomains:
+    description: DatasourceScientificDomains object.
+    attributes:
+      scientificDomain:
+        description: |-
+          A named group of Providers that offer access to the same type of Resources.
+          Controlled vocabulary: Scientific domain.
+        range: string
+        annotations:
+          vocabulary: Scientific domain
+      scientificSubdomain:
+        description: |-
+          A named group of Providers that offer access to the same type of Resources, within the defined domain.
+          Controlled vocabulary: Scientific subdomain.
+        range: string
+        annotations:
+          vocabulary: Scientific subdomain
+  DatasourceCategories:
+    description: DatasourceCategories object.
+    attributes:
+      category:
+        description: |-
+          A named group of Providers that offer access to the same type of Resources.
+          Controlled vocabulary: Category.
+        range: string
+        annotations:
+          vocabulary: Category
+      subcategory:
+        description: |-
+          A named group of Providers that offer access to the same type of Resources, within the defined domain.
+          Controlled vocabulary: Subcategory.
+        range: string
+        annotations:
+          vocabulary: Subcategory
+  DatasourceMainContactPIDs:
+    description: DatasourceMainContactPIDs object.
+    attributes:
+      mainContactPID:
+        description: Uniquely identifies an individual or legal entity, according to various schemes.
+        range: string
+        required: true
+      mainContactPIDScheme:
+        description: Uniquely identifies the organizational affiliation of the main contact.
+        range: string
+        required: true
+  DatasourceMainContactAffiliationsAffiliationIdentifier:
+    description: DatasourceMainContactAffiliationsAffiliationIdentifier object.
+    attributes:
+      mainContactID:
+        range: string
+        required: true
+      mainContactType:
+        range: string
+        required: true
+  DatasourceMainContactAffiliations:
+    description: DatasourceMainContactAffiliations object.
+    attributes:
+      affiliationName:
+        description: The organizational or institutional affiliation of the main contact.
+        range: string
+        required: true
+      affiliationIdentifier:
+        description: Uniquely identifies the organizational affiliation of the main contact.
+        range: DatasourceMainContactAffiliationsAffiliationIdentifier
+  DatasourceMainContact:
+    description: DatasourceMainContact object.
+    attributes:
+      firstName:
+        description: The first name of the main contact.
+        range: string
+        required: true
+      lastName:
+        description: The last name of the main contact.
+        range: string
+        required: true
+      email:
+        description: Email of the main contact.
+        range: string
+        pattern: ^[^@\s]+@[^@\s]+\.[^@\s]+$
+        required: true
+      role:
+        range: string
+        annotations:
+          vocabulary: Credit
+        description: 'Controlled vocabulary: Credit.'
+      PIDs:
+        range: DatasourceMainContactPIDs
+        multivalued: true
+      affiliations:
+        range: DatasourceMainContactAffiliations
+        multivalued: true
+  DatasourcePersistentIdentitySystems:
+    description: DatasourcePersistentIdentitySystems object.
+    attributes:
+      persistentIdentityProductType:
+        description: |-
+          Specify the ProductType to which the persistent identifier is referring to.
+          Controlled vocabulary: Research entity type.
+        range: string
+        annotations:
+          vocabulary: Research entity type
+      persistentIdentityProductTypeSchemes:
+        description: |-
+          Specify the list of persistent identifier schemes used to refer to ProductTypes.
+          Controlled vocabulary: Persistent identity scheme.
+        range: string
+        annotations:
+          vocabulary: Persistent identity scheme
+  DatasourceMetadataLicense:
+    description: DatasourceMetadataLicense object.
+    attributes:
+      metadataLicenseName:
+        range: string
+      metadataLicenseURL:
+        range: string
+        pattern: ^https?://\S+$
+  Datasource:
+    description: Datasource object.
+    attributes:
+      id:
+        range: string
+      name:
+        description: Name of the resource
+        range: string
+        required: true
+      urls:
+        description: URLs resolving to the resource.
+        range: string
+        pattern: ^https?://\S+$
+        multivalued: true
+      alternativePIDs:
+        description: Other persistent identifiers.
+        range: DatasourceAlternativePIDs
+        multivalued: true
+      nodePID:
+        description: Node the resource belongs to.
+        range: string
+        required: true
+      description:
+        description: A high-level description in fairly non-technical terms of a) what the Resource does,
+          functionality it provides and Resources it enables to access, b) the benefit to a user/customer
+          delivered by a Resource; benefits are usually related to alleviating pains (e.g., eliminate
+          undesired outcomes, obstacles or risks) or producing gains (e.g. increased performance, social
+          gains, positive emotions or cost saving), c) list of customers, communities, users, etc. using
+          the Resource.
+        range: string
+        required: true
+      publishingDate:
+        description: Date in which the resource was made available for discovery and access to others.
+        range: string
+        pattern: ^\d{4}-\d{2}-\d{2}(T.*)?$
+        required: true
+      type:
+        description: 'Type of the resource. One among: Service, DataSource, Adapter, InteroperabilityGuidelines,
+          TrainingMaterial, DeployableApplication'
+        range: string
+        required: true
+      resourceOwner:
+        description: |-
+          The organisation that manages or delivers the Resource.
+          Identifier of an existing resource (see /api/organisation/list).
+        range: string
+        required: true
+      serviceProviders:
+        description: |-
+          The name(s) (or abbreviation(s)) of Provider(s) that manage or deliver the Service in federated scenarios.
+          Identifier of an existing resource (see /api/organisation/list).
+        range: string
+        multivalued: true
+      webpage:
+        description: Webpage with information about the Service usually hosted and maintained by the Provider.
+        range: string
+        pattern: ^https?://\S+$
+        required: true
+      logo:
+        range: string
+        pattern: ^https?://\S+$
+      scientificDomains:
+        range: DatasourceScientificDomains
+        multivalued: true
+      categories:
+        range: DatasourceCategories
+        multivalued: true
+      accessTypes:
+        description: |-
+          The way a user can access the resource (Remote, Physical, Virtual, etc.).
+          Controlled vocabulary: Access type.
+        range: string
+        annotations:
+          vocabulary: Access type
+      jurisdiction:
+        description: |-
+          The property defines the jurisdiction of the users of the data source, based on the vocabulary for this property.
+          Controlled vocabulary: Jurisdiction.
+        range: string
+        annotations:
+          vocabulary: Jurisdiction
+        required: true
+      tags:
+        description: Keywords associated to the Resource to simplify search by relevant keywords.
+        range: string
+        multivalued: true
+      trl:
+        description: |-
+          The Technology Readiness Level of the Resource (to be further updated in the context of the EOSC).
+          Controlled vocabulary: Technology readiness level.
+        range: string
+        annotations:
+          vocabulary: Technology readiness level
+        required: true
+      termsOfUse:
+        description: Webpage describing the rules, Resource conditions and usage policy which one must
+          agree to abide by in order to use the Resource.
+        range: string
+        pattern: ^https?://\S+$
+      privacyPolicy:
+        description: Link to the privacy policy applicable to the Resource.
+        range: string
+        pattern: ^https?://\S+$
+      accessPolicy:
+        description: Information about the access policies that apply.
+        range: string
+        pattern: ^https?://\S+$
+      orderType:
+        description: |-
+          Information on the ordering process type.
+          Controlled vocabulary: Order type.
+        range: string
+        annotations:
+          vocabulary: Order type
+        required: true
+      order:
+        description: Webpage through which an order for the Resource can be placed.
+        range: string
+        pattern: ^https?://\S+$
+      mainContact:
+        range: DatasourceMainContact
+        required: true
+      publicContacts:
+        description: List of public contact emails.
+        range: string
+        pattern: ^[^@\s]+@[^@\s]+\.[^@\s]+$
+        multivalued: true
+        required: true
+      submissionPolicyURL:
+        description: This policy provides a comprehensive framework for the contribution of research products.
+          Criteria for submitting content to the repository as well as product preparation guidelines
+          can be stated. Concepts for quality assurance may be provided.
+        range: string
+        pattern: ^https?://\S+$
+      preservationPolicyURL:
+        description: This policy provides a comprehensive framework for the long-term preservation of
+          the research products. Principles aims and responsibilities must be clarified. An important
+          aspect is the description of preservation concepts to ensure the technical and conceptual utility
+          of the content.
+        range: string
+        pattern: ^https?://\S+$
+      versionControl:
+        description: The designation of identifier scheme used for the resource URL. It represents the
+          type of the URL of the resource, that is the used scheme (e.g., Web Address URL, DOI, ARK, etc.).
+        range: boolean
+      persistentIdentitySystems:
+        range: DatasourcePersistentIdentitySystems
+        multivalued: true
+      datasourceClassification:
+        description: |-
+          The specific type of the data source based on the vocabulary defined for this property.
+          Controlled vocabulary: Classification.
+        range: string
+        annotations:
+          vocabulary: Classification
+        required: true
+      researchProductTypes:
+        description: |-
+          The types of OpenAIRE products managed by the data source, based on the vocabulary for this property.
+          Controlled vocabulary: Research entity type.
+        range: string
+        annotations:
+          vocabulary: Research entity type
+        multivalued: true
+        required: true
+      thematic:
+        description: Boolean value specifying if the data source is dedicated to a given discipline or
+          is instead discipline agnostic.
+        range: boolean
+        required: true
+      metadataLicense:
+        range: DatasourceMetadataLicense
+    tree_root: true

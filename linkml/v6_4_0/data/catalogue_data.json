@@ -1,0 +1,74 @@
+{
+  "id": "10.1234/catalogue",
+  "name": "Sample Catalogue",
+  "urls": [
+    "https://example.com/catalogue",
+    "https://mirror.example.com/catalogue"
+  ],
+  "alternativePIDs": [
+    {
+      "pid": "10.1234/catalogue_alternative_pid",
+      "pidSchema": "DOI"
+    }
+  ],
+  "nodePID": "node-sandbox",
+  "description": "A sample catalogue description.",
+  "publishingDate": "2026-01-01",
+  "type": "Catalogue",
+  "resourceOwner": "10.1234/organisation",
+  "serviceProviders": [
+    "10.1234/organisation2",
+    "10.1234/organisation3"
+  ],
+  "webpage": "https://example.com/catalogue/info",
+  "logo": "https://example.com/catalogue/logo.png",
+  "scientificDomains": [
+    {
+      "scientificDomain": "scientific_domain-agricultural_sciences",
+      "scientificSubdomain": "scientific_subdomain-agricultural_sciences-agricultural_biotechnology"
+    }
+  ],
+  "categories": [
+    {
+      "category": "category-access_physical_and_eInfrastructures-compute",
+      "subcategory": "subcategory-access_physical_and_eInfrastructures-compute-container_management"
+    }
+  ],
+  "accessTypes": "access_type-mail_in",
+  "tags": [
+    "innovation",
+    "technology"
+  ],
+  "jurisdiction": "ds_jurisdiction-global",
+  "trl": "trl-9",
+  "termsOfUse": "https://example.com/catalogue/terms",
+  "privacyPolicy": "https://example.com/catalogue/privacy",
+  "accessPolicy": "https://example.com/catalogue/access-policy",
+  "orderType": "order_type-open_access",
+  "order": "https://example.com/catalogue/order",
+  "mainContact": {
+    "firstName": "Jane",
+    "lastName": "Smith",
+    "email": "jane.smith@example.com",
+    "role": "credit-conceptualization",
+    "PIDs": [
+      {
+        "mainContactPID": "0000-0001-2345-6789",
+        "mainContactPIDScheme": "ORCID"
+      }
+    ],
+    "affiliations": [
+      {
+        "affiliationName": "Sample Organisation",
+        "affiliationIdentifier": {
+          "mainContactID": "https://ror.org/example123",
+          "mainContactType": "ROR"
+        }
+      }
+    ]
+  },
+  "publicContacts": [
+    "support@example.com",
+    "info@example.com"
+  ]
+}

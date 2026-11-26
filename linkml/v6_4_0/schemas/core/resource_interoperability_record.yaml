@@ -1,0 +1,29 @@
+id: https://github.com/madgeek-arc/resource-catalogue-docs/linkml/v6_4_0/resource_interoperability_record
+name: ResourceInteroperabilityRecordSchema
+description: Schema representing the ResourceInteroperabilityRecord object (resource-catalogue v6).
+prefixes:
+  linkml: https://w3id.org/linkml/
+  rc: https://github.com/madgeek-arc/resource-catalogue-docs/linkml/v6_4_0/resource_interoperability_record/
+default_prefix: rc
+imports:
+- linkml:types
+classes:
+  ResourceInteroperabilityRecord:
+    description: ResourceInteroperabilityRecord object.
+    attributes:
+      id:
+        range: string
+      resourceId:
+        range: string
+        description: Identifier of an existing resource (see /api/service/list).
+        required: true
+      nodePID:
+        range: string
+      interoperabilityRecordIds:
+        description: |-
+          List of Interoperability Records
+          Identifier of an existing resource (see /api/interoperabilityRecord/list).
+        range: string
+        multivalued: true
+        required: true
+    tree_root: true

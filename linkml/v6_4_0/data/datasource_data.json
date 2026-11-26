@@ -1,0 +1,93 @@
+{
+  "id": "10.1234/datasource",
+  "name": "European Research Data Repository",
+  "urls": [
+    "https://example.com/datasource",
+    "https://mirror.example.com/datasource"
+  ],
+  "alternativePIDs": [
+    {
+      "pid": "10.1234/datasource_alternative_pid",
+      "pidSchema": "DOI"
+    }
+  ],
+  "nodePID": "node-sandbox",
+  "description": "A comprehensive repository for European research data across multiple scientific domains.",
+  "publishingDate": "2026-01-01",
+  "type": "Repository",
+  "resourceOwner": "10.1234/organisation",
+  "serviceProviders": [
+    "10.1234/organisation1",
+    "10.1234/organisation2"
+  ],
+  "webpage": "https://example.com/datasource/info",
+  "logo": "https://example.com/datasource/logo.png",
+  "jurisdiction": "ds_jurisdiction-global",
+  "scientificDomains": [
+    {
+      "scientificDomain": "scientific_domain-agricultural_sciences",
+      "scientificSubdomain": "scientific_subdomain-agricultural_sciences-agricultural_biotechnology"
+    }
+  ],
+  "categories": [
+    {
+      "category": "category-access_physical_and_eInfrastructures-compute",
+      "subcategory": "subcategory-access_physical_and_eInfrastructures-compute-container_management"
+    }
+  ],
+  "accessTypes": "access_type-mail_in",
+  "tags": [
+    "open data",
+    "research",
+    "EOSC"
+  ],
+  "trl": "trl-1",
+  "termsOfUse": "https://example.com/datasource/terms",
+  "privacyPolicy": "https://example.com/datasource/privacy",
+  "accessPolicy": "https://example.com/datasource/access-policy",
+  "orderType": "order_type-open_access",
+  "order": "https://example.com/datasource/order",
+  "mainContact": {
+    "firstName": "Jane",
+    "lastName": "Smith",
+    "email": "jane.smith@example.com",
+    "role": "credit-conceptualization",
+    "PIDs": [
+      {
+        "mainContactPID": "0000-0001-2345-6789",
+        "mainContactPIDScheme": "ORCID"
+      }
+    ],
+    "affiliations": [
+      {
+        "affiliationName": "European Research Institute",
+        "affiliationIdentifier": {
+          "mainContactID": "https://ror.org/example123",
+          "mainContactType": "ROR"
+        }
+      }
+    ]
+  },
+  "publicContacts": [
+    "support@example.com",
+    "info@example.com"
+  ],
+  "submissionPolicyURL": "https://example.com/datasource/submission-policy",
+  "preservationPolicyURL": "https://example.com/datasource/preservation-policy",
+  "versionControl": true,
+  "persistentIdentitySystems": [
+    {
+      "persistentIdentityProductType": "ds_research_entity_type-research_data",
+      "persistentIdentityProductTypeSchemes": "ds_persistent_identity_scheme-doi"
+    }
+  ],
+  "datasourceClassification": "ds_classification-repository",
+  "researchProductTypes": [
+    "ds_research_entity_type-research_data"
+  ],
+  "thematic": false,
+  "metadataLicense": {
+    "metadataLicenseName": "Creative Commons CC0 1.0",
+    "metadataLicenseURL": "https://creativecommons.org/publicdomain/zero/1.0/"
+  }
+}

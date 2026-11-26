@@ -1,0 +1,186 @@
+id: https://github.com/madgeek-arc/resource-catalogue-docs/linkml/v6_4_0/organisation
+name: OrganisationSchema
+description: Schema representing the Organisation object (resource-catalogue v6).
+prefixes:
+  linkml: https://w3id.org/linkml/
+  rc: https://github.com/madgeek-arc/resource-catalogue-docs/linkml/v6_4_0/organisation/
+default_prefix: rc
+imports:
+- linkml:types
+classes:
+  OrganisationAlternativePIDs:
+    description: OrganisationAlternativePIDs object.
+    attributes:
+      pid:
+        range: string
+      pidSchema:
+        range: string
+  OrganisationMultimedia:
+    description: OrganisationMultimedia object.
+    attributes:
+      multimediaURL:
+        description: URL to the multimedia resource.
+        range: string
+        pattern: ^https?://\S+$
+      multimediaName:
+        description: Name of the multimedia resource.
+        range: string
+  OrganisationMainContactPIDs:
+    description: OrganisationMainContactPIDs object.
+    attributes:
+      mainContactPID:
+        description: Uniquely identifies an individual or legal entity, according to various schemes.
+        range: string
+        required: true
+      mainContactPIDScheme:
+        description: Uniquely identifies the organizational affiliation of the main contact.
+        range: string
+        required: true
+  OrganisationMainContactAffiliationsAffiliationIdentifier:
+    description: OrganisationMainContactAffiliationsAffiliationIdentifier object.
+    attributes:
+      mainContactID:
+        range: string
+        required: true
+      mainContactType:
+        range: string
+        required: true
+  OrganisationMainContactAffiliations:
+    description: OrganisationMainContactAffiliations object.
+    attributes:
+      affiliationName:
+        description: The organizational or institutional affiliation of the main contact.
+        range: string
+        required: true
+      affiliationIdentifier:
+        description: Uniquely identifies the organizational affiliation of the main contact.
+        range: OrganisationMainContactAffiliationsAffiliationIdentifier
+  OrganisationMainContact:
+    description: OrganisationMainContact object.
+    attributes:
+      firstName:
+        description: The first name of the main contact.
+        range: string
+        required: true
+      lastName:
+        description: The last name of the main contact.
+        range: string
+        required: true
+      email:
+        description: Email of the main contact.
+        range: string
+        pattern: ^[^@\s]+@[^@\s]+\.[^@\s]+$
+        required: true
+      role:
+        range: string
+        annotations:
+          vocabulary: Credit
+        description: 'Controlled vocabulary: Credit.'
+      PIDs:
+        range: OrganisationMainContactPIDs
+        multivalued: true
+      affiliations:
+        range: OrganisationMainContactAffiliations
+        multivalued: true
+  OrganisationUsers:
+    description: OrganisationUsers object.
+    attributes:
+      userId:
+        range: string
+      userName:
+        description: First Name of the Provider's administrator.
+        range: string
+        required: true
+      userSurname:
+        description: Last Name of the Provider's administrator.
+        range: string
+        required: true
+      userEmail:
+        description: Email of the Provider's administrator.
+        range: string
+        pattern: ^[^@\s]+@[^@\s]+\.[^@\s]+$
+        required: true
+  Organisation:
+    description: Organisation object.
+    attributes:
+      id:
+        range: string
+      name:
+        description: Full Name of the Provider/Organisation offering Resources and acting as main contact
+          point for the Resources.
+        range: string
+        required: true
+      abbreviation:
+        description: Acronym or short name of the organisation.
+        range: string
+        required: true
+      alternativePIDs:
+        description: Other persistent identifiers.
+        range: OrganisationAlternativePIDs
+        multivalued: true
+      nodePID:
+        description: Node the organisation is contributing to.
+        range: string
+        required: true
+      website:
+        description: Website of the organisation.
+        range: string
+        pattern: ^https?://\S+$
+        required: true
+      country:
+        description: |-
+          Country of incorporation or Physical location of the organisation or its coordinating centre in the case of distributed, virtual, and mobile providers.
+          Controlled vocabulary: Country.
+        range: string
+        annotations:
+          vocabulary: Country
+        required: true
+      legalEntity:
+        description: Is the Provider a Legal Entity?
+        range: boolean
+        required: true
+      legalStatus:
+        description: |-
+          Legal status of the Organisation. The legal status is usually noted in the registration act/statutes. For independent legal entities (1) - legal status of the Provider. For embedded organisations (2) - legal status of the hosting legal entity.
+          Controlled vocabulary: Provider legal status.
+        range: string
+        annotations:
+          vocabulary: Provider legal status
+      hostingLegalEntity:
+        description: |-
+          Name of the organisation/institution legally hosting (housing) the provider/research infrastructure or its coordinating centre. A distinction is made between: (1) research infrastructures that are self-standing and have a defined and distinct legal entity, (2) research infrastructures that are embedded into another institution which is a legal entity (such as a university, a research organisation, etc.). If (1) - name of the research infrastructure, If (2) - name of the hosting organisation.
+          Controlled vocabulary: Provider hosting legal entity.
+        range: string
+        annotations:
+          vocabulary: Provider hosting legal entity
+      description:
+        description: A high-level description of the Organisation in fairly non-technical terms, with
+          the vision, mission, objectives, background, experience.
+        range: string
+        required: true
+      logo:
+        description: Link to the logo/visual identity of the Organisation.
+        range: string
+        pattern: ^https?://\S+$
+        required: true
+      multimedia:
+        description: Link to video, slideshow, photos, screenshots with details of the Organisation.
+        range: OrganisationMultimedia
+        multivalued: true
+      mainContact:
+        range: OrganisationMainContact
+        required: true
+      publicContacts:
+        description: List of public contact emails.
+        range: string
+        pattern: ^[^@\s]+@[^@\s]+\.[^@\s]+$
+        multivalued: true
+        required: true
+      users:
+        description: An administrator has full edit privileges for the provider’s information via the
+          web and the API (add a new service, update information regarding the provider’s organization
+          and services, activate or delete a service, add or remove administrators and issue tokens for
+          API use).
+        range: OrganisationUsers
+        multivalued: true
+    tree_root: true
