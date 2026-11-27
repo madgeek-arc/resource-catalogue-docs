@@ -1,0 +1,10 @@
+## Onboarding Properties ##
+catalogue:
+  onboarding:
+    policy:
+      service:
+      datasource:
+      training_resource:
+      deployable_application:
+      adapter:
+      interoperability_record:

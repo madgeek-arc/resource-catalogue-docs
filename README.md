@@ -2,7 +2,7 @@
   <img src='https://eosc.eu/wp-content/uploads/2024/02/EOSC-Beyond-logo.png'>
 </div>
 
-# Resource Catalogue Documentation [v6.4.0]
+# Resource Catalogue Documentation [v6.5.0]
 
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
 [![Contributor Covenant](https://img.shields.io/badge/Contributor%20Covenant-2.1-4baaaa.svg)](CODE_OF_CONDUCT.md)
